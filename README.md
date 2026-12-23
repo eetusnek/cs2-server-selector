@@ -1,10 +1,31 @@
 # CS2 Server Selector
 
-Choose which Steam relay sites to block for Counter-Strike 2 on Windows. The selector shows the affected cities, IP address count and game path before you confirm a change. It runs from a single executable.
+Choose which Steam relay sites Counter-Strike 2 can use on Windows. Run a single EXE, pick a preset or build your own list, then turn the filter on with one switch.
 
-**[Download V1.1](https://github.com/eetusnek/cs2-server-selector/releases/tag/V1.1)** · [Start here](#start-here) · [App updates](#app-updates) · [Build and test](#build-and-test) · [Release checklist](docs/RELEASE.md)
+**[Download V1.1](https://github.com/eetusnek/cs2-server-selector/releases/tag/V1.1)** · [Screenshots](#screenshots) · [Start here](#start-here) · [App updates](#app-updates) · [Build and test](#build-and-test)
+
+- **Pick a route filter.** Search 46 relay sites across seven regions, or start with Skip Baltic, Western Europe or Europe only.
+- **Review changes.** See which cities and IP addresses the filter affects before confirming. You can edit an active filter without turning it off first.
+- **Undo the blocks.** Switch the filter off to remove the rules the app added to Windows Firewall for CS2.
+
+Steam can still route traffic through another relay to the same game server. Filtering cannot guarantee a particular match region, language or player nationality.
+
+## Screenshots
+
+These examples use simulated game and firewall data. Click any screenshot for a larger view.
+
+**1. Pick a preset.** Skip Baltic marks Helsinki, both Stockholm sites and Warsaw for blocking. The switch is still off.
 
 ![CS2 Server Selector showing the Skip Baltic preset before activation](docs/selector.png)
+
+| 2. [Customize the selection](docs/custom.png) | 3. [Review the changes](docs/review.png) |
+| --- | --- |
+| ![Allow Helsinki again and mark Amsterdam and Frankfurt for blocking](docs/custom.png) | ![Confirmation showing the sites to allow, block and keep blocked](docs/review.png) |
+| Helsinki will be allowed again. Amsterdam and Frankfurt will be blocked. | Check the affected sites and game path before confirming. |
+
+[Active filter](docs/active.png) · [Compact window](docs/compact.png) · [Example update notice](docs/update.png)
+
+### Reading the list
 
 **A red X means block. A green check means allow.** Read the label next to the symbol to tell an active rule from a proposed change.
 
@@ -14,7 +35,7 @@ Choose which Steam relay sites to block for Counter-Strike 2 on Windows. The sel
 | On | Blocked | Allowed |
 | On, edited sites awaiting confirmation | Will block | Will allow |
 
-**Allowed** means the selector leaves that route open. Steam can route a connection through a different relay to the same game server. A selection cannot guarantee a particular match region, language or player nationality. Filtering may increase latency or queue time, or leave no suitable routes for matchmaking. [Steam Datagram Relay overview](https://partner.steamgames.com/doc/features/multiplayer/steamdatagramrelay)
+**Allowed** means the selector leaves that route open. Filtering may increase latency or queue time, or leave no suitable routes for matchmaking. [Steam Datagram Relay overview](https://partner.steamgames.com/doc/features/multiplayer/steamdatagramrelay)
 
 ## Start here
 
@@ -31,10 +52,6 @@ Choose which Steam relay sites to block for Counter-Strike 2 on Windows. The sel
 You can change an active selection while CS2 is running. The app warns before applying those edits because a route change can disconnect you. Wait until your match ends. Close CS2 before using the power switch to start or stop filtering.
 
 Leave the switch on while you edit. Use **Blocked** to review the active blocks. Click an allowed site to mark it **Will block**, or a blocked site to mark it **Will allow**. The current rules stay in effect until you click **Apply changes** and confirm. This button appears only when the filter is active and edits are pending. **Revert** discards your edits and restores the active selection. Turning the switch off removes the selector's rules, even if you have pending edits.
-
-| [Active filter](docs/active.png) | [Custom selection](docs/custom.png) | [Confirmation](docs/review.png) |
-| --- | --- | --- |
-| ![Filter on](docs/active.png) | ![Custom route choices](docs/custom.png) | ![Review of proposed blocks](docs/review.png) |
 
 ## Presets
 
@@ -94,7 +111,7 @@ The two distributable files are `build\CS2ServerSelector.exe` and `build\CS2Serv
 - `-Screenshots` regenerates the UI examples with simulated state and a sample install path.
 - `tools\Update-Catalog.ps1` refreshes the bundled JSON for maintainers. Review the diff, regional mappings, documentation and tests after a data change.
 
-The optional GitHub workflow runs manually and retains an artifact for review. It does not create a release.
+The optional GitHub workflow runs manually and retains an artifact for review. It does not create a release. See the [release checklist](docs/RELEASE.md) for packaging and live tests.
 
 ## Credits
 
