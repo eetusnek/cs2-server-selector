@@ -1,0 +1,13 @@
+/build/
+/bin/
+/obj/
+.vs/
+*.exe
+*.exe.sha256
+*.pdb
+*.user
+*.suo
+*.log
+*.zip
+Thumbs.db
+Desktop.ini

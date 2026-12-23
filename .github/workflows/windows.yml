@@ -1,0 +1,29 @@
+name: Windows build and offline tests
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Compile and run tests without applying firewall rules
+        shell: pwsh
+        run: .\Build.ps1 -Test
+      - name: Keep build for review
+        uses: actions/upload-artifact@v7
+        with:
+          name: CS2ServerSelector-windows-x64
+          path: |
+            build/CS2ServerSelector.exe
+            build/CS2ServerSelector.exe.sha256
+          if-no-files-found: error
+          retention-days: 7

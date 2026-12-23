@@ -1,0 +1,193 @@
+<Grid xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Background="#101010" TextElement.Foreground="#F4F4F4" TextElement.FontFamily="Segoe UI" TextElement.FontSize="14" TextOptions.TextFormattingMode="Display" UseLayoutRounding="True">
+ <Grid.Resources>
+  <Style TargetType="Button">
+   <Setter Property="Foreground" Value="#F4F4F4"/>
+   <Setter Property="Background" Value="Transparent"/>
+   <Setter Property="Cursor" Value="Hand"/>
+   <Setter Property="Padding" Value="8,4"/>
+   <Setter Property="BorderThickness" Value="0"/>
+   <Setter Property="BorderBrush" Value="#3A3A3A"/>
+   <Setter Property="Template">
+    <Setter.Value><ControlTemplate TargetType="Button">
+     <Border x:Name="Box" Background="{TemplateBinding Background}" CornerRadius="5" BorderThickness="{TemplateBinding BorderThickness}" BorderBrush="{TemplateBinding BorderBrush}" Padding="{TemplateBinding Padding}">
+      <Grid>
+       <ContentPresenter VerticalAlignment="Center" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" RecognizesAccessKey="True"/>
+      </Grid>
+     </Border>
+     <ControlTemplate.Triggers>
+      <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Box" Property="Opacity" Value=".78"/><Setter TargetName="Box" Property="BorderBrush" Value="#CECECE"/></Trigger>
+      <Trigger Property="IsPressed" Value="True"><Setter TargetName="Box" Property="Opacity" Value=".58"/></Trigger>
+      <Trigger Property="IsEnabled" Value="False"><Setter TargetName="Box" Property="Opacity" Value=".45"/></Trigger>
+      <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Box" Property="BorderBrush" Value="White"/><Setter TargetName="Box" Property="BorderThickness" Value="2"/></Trigger>
+     </ControlTemplate.Triggers>
+    </ControlTemplate></Setter.Value>
+   </Setter>
+  </Style>
+  <Style x:Key="Mono" TargetType="TextBlock">
+   <Setter Property="FontFamily" Value="Consolas"/><Setter Property="FontSize" Value="12"/><Setter Property="Foreground" Value="#B4B4B4"/>
+  </Style>
+  <Style x:Key="Rail" TargetType="ScrollBar">
+   <Setter Property="Width" Value="7"/>
+   <Setter Property="MinWidth" Value="7"/>
+   <Setter Property="MaxWidth" Value="7"/>
+   <Setter Property="Template">
+    <Setter.Value><ControlTemplate TargetType="ScrollBar">
+     <Track Name="PART_Track" IsDirectionReversed="True">
+      <Track.DecreaseRepeatButton><RepeatButton Command="ScrollBar.PageUpCommand" Opacity="0"/></Track.DecreaseRepeatButton>
+      <Track.Thumb><Thumb MinHeight="24"><Thumb.Template><ControlTemplate TargetType="Thumb"><Border Background="#626262" CornerRadius="2" Margin="2,0,0,0"/></ControlTemplate></Thumb.Template></Thumb></Track.Thumb>
+      <Track.IncreaseRepeatButton><RepeatButton Command="ScrollBar.PageDownCommand" Opacity="0"/></Track.IncreaseRepeatButton>
+     </Track>
+    </ControlTemplate></Setter.Value>
+   </Setter>
+  </Style>
+  <Style TargetType="ScrollViewer">
+   <Setter Property="Template">
+    <Setter.Value><ControlTemplate TargetType="ScrollViewer">
+     <Grid>
+      <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+      <ScrollContentPresenter x:Name="PART_ScrollContentPresenter" ContentSource="Content" CanContentScroll="False" Margin="{TemplateBinding Padding}"/>
+      <ScrollBar x:Name="PART_VerticalScrollBar" Grid.Column="1" Style="{StaticResource Rail}" Maximum="{TemplateBinding ScrollableHeight}"
+       ViewportSize="{TemplateBinding ViewportHeight}" Value="{Binding VerticalOffset, RelativeSource={RelativeSource TemplatedParent}, Mode=OneWay}"
+       Visibility="{TemplateBinding ComputedVerticalScrollBarVisibility}"/>
+     </Grid>
+    </ControlTemplate></Setter.Value>
+   </Setter>
+  </Style>
+  <Style x:Key="RegionOption" TargetType="MenuItem">
+   <Setter Property="Template">
+    <Setter.Value><ControlTemplate TargetType="MenuItem">
+     <Border Name="Surface" Background="Transparent" CornerRadius="3" Padding="11,7">
+      <Grid>
+       <ContentPresenter x:Name="RegionText" ContentSource="Header"/>
+       <Path x:Name="Check" Visibility="Hidden" HorizontalAlignment="Right" VerticalAlignment="Center" Stroke="#FAFAFA" StrokeThickness="1.6" Data="M0,4 L4,8 11,0"/>
+      </Grid>
+     </Border>
+     <ControlTemplate.Triggers>
+      <Trigger Property="IsHighlighted" Value="True"><Setter TargetName="Surface" Property="Background" Value="#414141"/></Trigger>
+      <Trigger Property="IsChecked" Value="True"><Setter TargetName="Check" Property="Visibility" Value="Visible"/></Trigger>
+     </ControlTemplate.Triggers>
+    </ControlTemplate></Setter.Value>
+   </Setter>
+  </Style>
+ </Grid.Resources>
+ <Grid.RowDefinitions><RowDefinition Height="64"/><RowDefinition/><RowDefinition Height="78"/></Grid.RowDefinitions>
+ <Border x:Name="TitleBar" BorderBrush="#343434" BorderThickness="0,0,0,1" Background="#0C0C0C">
+  <Grid Margin="24,0,14,0">
+   <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+    <Rectangle x:Name="HeaderMascot" Width="30" Height="37" Fill="White" VerticalAlignment="Center" RenderOptions.BitmapScalingMode="HighQuality"/>
+    <TextBlock Text="CS2" FontFamily="Arial Black, Segoe UI" FontStyle="Italic" FontWeight="Black" FontSize="26" VerticalAlignment="Center" Margin="12,-3,0,0"/>
+    <TextBlock Text="SERVER SELECTOR" FontWeight="Bold" FontSize="17" VerticalAlignment="Center" Margin="9,1,0,0"/>
+    <TextBlock x:Name="AppVersion" Style="{StaticResource Mono}" Margin="12,3,0,0" VerticalAlignment="Center" Foreground="#B6B6B6"/>
+   </StackPanel>
+   <StackPanel x:Name="WindowTools" HorizontalAlignment="Right" VerticalAlignment="Center" Orientation="Horizontal">
+    <Button x:Name="NewRelease" Visibility="Collapsed" Height="29" Foreground="#111111" Background="#F4F4F4" Margin="0,0,10,0" Padding="10,3" HorizontalContentAlignment="Center" FontWeight="SemiBold" FontSize="12" ToolTip="View the new app version on GitHub">
+     <StackPanel Orientation="Horizontal">
+      <TextBlock x:Name="NewReleaseText" VerticalAlignment="Center"/>
+      <Path Data="M0,9 L9,0 M2,0 H9 V7" Stroke="#161616" StrokeThickness="1.5" VerticalAlignment="Center" Margin="7,0,0,0"/>
+     </StackPanel>
+    </Button>
+    <Button x:Name="Refresh" Height="36"><StackPanel Orientation="Horizontal"><Path Data="M16,6 A7,7 0 1 0 16,11 M16,1 L16,6 11,6" StrokeThickness="1.5" Stroke="#D2D2D2" VerticalAlignment="Center" Margin="0,0,9,0"/><TextBlock x:Name="RefreshText" Text="Update list" FontSize="13"/></StackPanel></Button>
+    <Border Width="1" Height="17" Background="#383838" Margin="12,0"/>
+    <Button x:Name="Help" Width="38" Height="38" Margin="6,0,12,0"><Border CornerRadius="10" BorderBrush="#D0D0D0" BorderThickness="1.4" Height="18" Width="18"><TextBlock Text="?" FontSize="12" TextAlignment="Center" FontWeight="SemiBold" Margin="0,-1,0,0"/></Border></Button>
+    <Button x:Name="Minimize" Width="42" Height="38"><Path Data="M0,6 H13" Stroke="#DDD" StrokeThickness="1.4"/></Button>
+    <Button x:Name="Maximize" Width="42" Height="38"><Path x:Name="SizeIcon" Data="M1,1 H13 V13 H1 Z" Stroke="#DDD" StrokeThickness="1.3"/></Button>
+    <Button x:Name="Exit" Width="42" Height="38"><Path Data="M0,0 L12,12 M12,0 L0,12" Stroke="#DDD" StrokeThickness="1.5"/></Button>
+   </StackPanel>
+  </Grid>
+ </Border>
+ <Grid Grid.Row="1">
+  <Grid.ColumnDefinitions><ColumnDefinition Width="310"/><ColumnDefinition/></Grid.ColumnDefinitions>
+  <Border Background="#141414" BorderBrush="#343434" BorderThickness="0,0,1,0">
+   <Grid>
+    <Grid.RowDefinitions><RowDefinition Height="102"/><RowDefinition/></Grid.RowDefinitions>
+    <Border BorderThickness="0,0,0,1" BorderBrush="#303030" Background="#191919" Padding="23,0">
+     <Grid>
+      <StackPanel VerticalAlignment="Center">
+       <TextBlock x:Name="Status" Text="Filter off" FontSize="24" FontWeight="SemiBold"/>
+       <TextBlock x:Name="StatusHint" Text="No active blocks" FontSize="13" Foreground="#B6B6B6" Margin="0,3,0,0" MaxWidth="190" TextWrapping="Wrap" HorizontalAlignment="Left"/>
+      </StackPanel>
+      <Button x:Name="Power" Width="64" Height="42" HorizontalAlignment="Right" Padding="0">
+       <Border x:Name="Switch" Background="#444444" CornerRadius="17" Width="64" Height="34">
+        <Border x:Name="Knob" HorizontalAlignment="Left" Background="#F8F8F8" Margin="4" Width="26" CornerRadius="13">
+         <Path x:Name="PowerIcon" Data="M6,0 V7 M3,2 A5.6,5.6 0 1 0 9,2" Stroke="#101010" StrokeThickness="1.6" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+        </Border>
+       </Border>
+      </Button>
+     </Grid>
+    </Border>
+    <StackPanel Grid.Row="1" Margin="21,22,21,0">
+     <TextBlock x:Name="ProfilesTitle" Text="PRESETS" Style="{StaticResource Mono}" FontWeight="Bold" FontSize="13" Margin="3,0,0,11"/>
+     <StackPanel x:Name="Profiles"/>
+    </StackPanel>
+   </Grid>
+  </Border>
+  <Grid Grid.Column="1" Margin="27,21,18,0">
+   <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition/></Grid.RowDefinitions>
+   <Grid Margin="0,0,10,0">
+    <StackPanel>
+     <TextBlock x:Name="Heading" Text="Server list" FontSize="28" FontWeight="SemiBold"/>
+     <TextBlock x:Name="Hint" Foreground="#B7B7B7" Margin="1,5,0,0" TextWrapping="Wrap"/>
+    </StackPanel>
+    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,3,0,0">
+     <Button x:Name="ResetPick" Foreground="#C5C5C5" Height="34" Padding="11,0" FontSize="13" Margin="0,0,6,0"/>
+     <Button x:Name="SelectedOnly" Height="34" Background="#1B1B1B" BorderThickness="1" Padding="12,0" FontSize="13"/>
+    </StackPanel>
+   </Grid>
+   <Grid Grid.Row="1" Margin="0,19,10,5">
+    <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="12"/><ColumnDefinition Width="185"/></Grid.ColumnDefinitions>
+    <Border BorderThickness="1" Height="40" Background="#1A1A1A" BorderBrush="#383838" CornerRadius="5">
+     <Grid>
+      <Path Data="M12,12 L17,17 M14,7 A7,7 0 1 1 0,7 A7,7 0 1 1 14,7" StrokeThickness="1.5" Stroke="#C3C3C3" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="13,0"/>
+      <TextBlock x:Name="Placeholder" Text="Search city or code" VerticalAlignment="Center" Margin="43,0,0,0" Foreground="#A1A1A1" IsHitTestVisible="False"/>
+      <TextBox x:Name="Search" Margin="40,0,35,0" MaxLength="55" Background="Transparent" BorderThickness="0" Foreground="White" CaretBrush="White" SelectionBrush="#888888" VerticalContentAlignment="Center"/>
+      <Button x:Name="ClearSearch" Visibility="Collapsed" HorizontalAlignment="Right" Width="33" Height="36" Content="×" FontSize="18"/>
+     </Grid>
+    </Border>
+    <Button Grid.Column="2" x:Name="Region" Height="40" BorderThickness="1" Background="#1A1A1A" HorizontalContentAlignment="Stretch" Padding="14,0">
+     <Grid><TextBlock x:Name="RegionName" Text="All regions"/><Path HorizontalAlignment="Right" VerticalAlignment="Center" Data="M0,0 L5,5 10,0" Stroke="#C1C1C1" StrokeThickness="1.5"/></Grid>
+    </Button>
+   </Grid>
+   <ScrollViewer Grid.Row="2" x:Name="Scroll" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Visible" Margin="0,0,0,8" PanningMode="VerticalOnly">
+    <StackPanel x:Name="List" Margin="0,0,4,10"/>
+   </ScrollViewer>
+  </Grid>
+ </Grid>
+ <Border Grid.Row="2" Background="#0D0D0D" BorderThickness="0,1,0,0" BorderBrush="#353535" Padding="23,0,28,0">
+  <Grid>
+   <Button x:Name="Browse" HorizontalAlignment="Left" Padding="0,4">
+    <StackPanel Orientation="Horizontal">
+     <Path Data="M0,4 V2 H8 L11,5 H21 V18 H0 Z M0,8 H21" VerticalAlignment="Center" Stroke="#DADADA" StrokeThickness="1.5" StrokeLineJoin="Round"/>
+     <StackPanel Margin="13,0,0,0">
+      <TextBlock x:Name="GameLabel" Text="CS2 detected" FontWeight="SemiBold"/>
+      <TextBlock x:Name="GameHint" Text="Change game path" FontSize="12" Margin="0,2,0,0" Foreground="#ABABAB"/>
+     </StackPanel>
+    </StackPanel>
+   </Button>
+   <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+    <StackPanel VerticalAlignment="Center">
+     <TextBlock x:Name="Summary" FontWeight="SemiBold" HorizontalAlignment="Right"/>
+     <TextBlock x:Name="Count" Text="29 IP addresses" FontSize="13" Foreground="#B3B3B3" HorizontalAlignment="Right" Margin="0,2,0,0"/>
+    </StackPanel>
+    <Button x:Name="Apply" Margin="22,0,0,0" Visibility="Collapsed" IsEnabled="False" Width="192" Height="44" Background="#F6F6F6" Foreground="#0B0B0B" FontSize="15" FontWeight="Bold" HorizontalContentAlignment="Stretch" Padding="18,0">
+     <Grid><TextBlock Text="Apply changes"/><Path HorizontalAlignment="Right" VerticalAlignment="Center" StrokeThickness="1.8" Stroke="#111" Data="M0,7 H17 M10,0 L17,7 10,14"/></Grid>
+    </Button>
+   </StackPanel>
+  </Grid>
+ </Border>
+ <Border Grid.RowSpan="3" BorderBrush="#464646" BorderThickness="1" IsHitTestVisible="False"/>
+ <Grid Grid.RowSpan="3" x:Name="Modal" Visibility="Collapsed" Background="#BA000000" KeyboardNavigation.TabNavigation="Cycle" KeyboardNavigation.ControlTabNavigation="Cycle">
+  <Border Background="#1A1A1A" Width="520" Padding="28" CornerRadius="8" BorderBrush="#515151" BorderThickness="1" VerticalAlignment="Center">
+   <StackPanel>
+    <TextBlock x:Name="DialogTitle" FontSize="23" FontWeight="SemiBold" TextWrapping="Wrap"/>
+    <ScrollViewer x:Name="DialogScroll" MaxHeight="383" Margin="0,16,0,22" VerticalScrollBarVisibility="Auto">
+     <TextBlock x:Name="DialogBody" Foreground="#D1D1D1" TextWrapping="Wrap" LineHeight="22" Padding="0,0,12,0"/>
+    </ScrollViewer>
+    <StackPanel HorizontalAlignment="Right" Orientation="Horizontal">
+     <Button x:Name="Cancel" MinWidth="100" Height="41" Padding="16,0" Margin="0,0,10,0" BorderThickness="1"/>
+     <Button x:Name="Confirm" MinWidth="128" Height="41" Padding="20,0" Background="White" Foreground="#101010" FontWeight="SemiBold"/>
+    </StackPanel>
+   </StackPanel>
+  </Border>
+ </Grid>
+</Grid>
