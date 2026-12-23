@@ -11,8 +11,8 @@ using System.Windows.Shell;
 [assembly: AssemblyTitle("CS2 Server Selector")]
 [assembly: AssemblyProduct("CS2 Server Selector")]
 [assembly: AssemblyDescription("Steam relay selection for Counter-Strike 2")]
-[assembly: AssemblyVersion("1.1.2.0")]
-[assembly: AssemblyFileVersion("1.1.2.0")]
+[assembly: AssemblyVersion("1.2.0.0")]
+[assembly: AssemblyFileVersion("1.2.0.0")]
 [assembly: AssemblyInformationalVersion(Selector.Releases.Current)]
 [assembly: TargetFramework(".NETFramework,Version=v4.8")]
 
@@ -75,7 +75,7 @@ namespace Selector
                     EventHandler firstFrame = null;
                     firstFrame = delegate {
                         host.ContentRendered -= firstFrame;
-                        dashboard.CheckForUpdate(host);
+                        dashboard.CheckForUpdate();
                     };
                     host.ContentRendered += firstFrame;
                     host.Closing+=delegate(object sender,System.ComponentModel.CancelEventArgs e) { e.Cancel=dashboard.Busy; };

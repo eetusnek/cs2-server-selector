@@ -81,10 +81,13 @@
     <TextBlock x:Name="AppVersion" Style="{StaticResource Mono}" Margin="12,3,0,0" VerticalAlignment="Center" Foreground="#B6B6B6"/>
    </StackPanel>
    <StackPanel x:Name="WindowTools" HorizontalAlignment="Right" VerticalAlignment="Center" Orientation="Horizontal">
-    <Button x:Name="NewRelease" Visibility="Collapsed" Height="29" Foreground="#111111" Background="#F4F4F4" Margin="0,0,10,0" Padding="10,3" HorizontalContentAlignment="Center" FontWeight="SemiBold" FontSize="12" ToolTip="View the new app version on GitHub">
+    <Button x:Name="NewRelease" Height="32" Background="#1B1B1B" BorderThickness="1" Margin="0,0,9,0" Padding="10,2" HorizontalContentAlignment="Center" FontWeight="SemiBold" FontSize="12">
      <StackPanel Orientation="Horizontal">
-      <TextBlock x:Name="NewReleaseText" VerticalAlignment="Center"/>
-      <Path Data="M0,9 L9,0 M2,0 H9 V7" Stroke="#161616" StrokeThickness="1.5" VerticalAlignment="Center" Margin="7,0,0,0"/>
+      <Path x:Name="DownloadIcon" Data="M7,0 V10 M2,5 L7,10 12,5 M0,11 V14 H14 V11" Stroke="#E2E2E2" StrokeThickness="1.5" VerticalAlignment="Center" Margin="0,0,8,0"/>
+      <Border x:Name="UpdateBadge" Background="#111" CornerRadius="9" Width="16" Height="16" Margin="0,0,7,0" Visibility="Collapsed">
+       <TextBlock Text="!" Foreground="White" TextAlignment="Center" FontWeight="Bold" Margin="0,-1,0,0"/>
+      </Border>
+      <TextBlock x:Name="NewReleaseText" Text="App updates" VerticalAlignment="Center"/>
      </StackPanel>
     </Button>
     <Button x:Name="Refresh" Height="36"><StackPanel Orientation="Horizontal"><Path Data="M16,6 A7,7 0 1 0 16,11 M16,1 L16,6 11,6" StrokeThickness="1.5" Stroke="#D2D2D2" VerticalAlignment="Center" Margin="0,0,9,0"/><TextBlock x:Name="RefreshText" Text="Update list" FontSize="13"/></StackPanel></Button>
@@ -183,10 +186,41 @@
     <ScrollViewer x:Name="DialogScroll" MaxHeight="383" Margin="0,16,0,22" VerticalScrollBarVisibility="Auto">
      <TextBlock x:Name="DialogBody" Foreground="#D1D1D1" TextWrapping="Wrap" LineHeight="22" Padding="0,0,12,0"/>
     </ScrollViewer>
-    <StackPanel HorizontalAlignment="Right" Orientation="Horizontal">
+    <StackPanel x:Name="UpdatePanel" Visibility="Collapsed" Margin="0,18,0,22">
+     <Grid Margin="0,0,0,18">
+      <StackPanel VerticalAlignment="Center">
+       <TextBlock x:Name="Installed" FontSize="15" FontWeight="SemiBold"/>
+       <TextBlock x:Name="Checked" FontSize="12" Foreground="#B6B6B6" Margin="0,4,0,0"/>
+      </StackPanel>
+      <Button x:Name="CheckAgain" Content="Check now" HorizontalAlignment="Right" Height="36" Padding="16,0" BorderThickness="1"/>
+     </Grid>
+     <Border CornerRadius="6" Background="#101010" BorderBrush="#414141" BorderThickness="1" Padding="15,14">
+      <Grid>
+       <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+       <StackPanel VerticalAlignment="Center" Margin="0,0,10,0">
+        <TextBlock x:Name="ReleaseHeadline" FontSize="16" FontWeight="SemiBold" TextWrapping="Wrap"/>
+        <TextBlock x:Name="ReleaseDetail" TextWrapping="Wrap" Foreground="#BBBBBB" FontSize="13" Margin="0,4,0,0"/>
+       </StackPanel>
+       <Button x:Name="InstallRelease" Grid.Column="1" Height="36" VerticalAlignment="Center" Foreground="#101010" Background="White" FontWeight="SemiBold" Padding="14,0" Visibility="Collapsed"/>
+      </Grid>
+     </Border>
+     <Grid x:Name="EarlierRow" Margin="0,16,0,0" Visibility="Collapsed">
+      <StackPanel VerticalAlignment="Center">
+       <TextBlock Text="Previous version" FontWeight="SemiBold"/>
+       <TextBlock Text="Go back to the previous stable release." Foreground="#BBBBBB" FontSize="13" Margin="0,4,0,0"/>
+      </StackPanel>
+      <Button x:Name="RestoreRelease" HorizontalAlignment="Right" Height="36" Padding="14,0" BorderThickness="1"/>
+     </Grid>
+     <Border Background="#393939" Height="1" Margin="0,19,0,14"/>
+     <TextBlock Text="Only the app changes. Your CS2 filter stays in place. Reopen the EXE after updating or restoring." Foreground="#BBBBBB" TextWrapping="Wrap" FontSize="13" LineHeight="19"/>
+    </StackPanel>
+    <Grid>
+     <Button x:Name="Versions" Visibility="Collapsed" HorizontalAlignment="Left" Content="GitHub releases  ↗" Foreground="#D8D8D8" Padding="0,4"/>
+     <StackPanel HorizontalAlignment="Right" Orientation="Horizontal">
      <Button x:Name="Cancel" MinWidth="100" Height="41" Padding="16,0" Margin="0,0,10,0" BorderThickness="1"/>
      <Button x:Name="Confirm" MinWidth="128" Height="41" Padding="20,0" Background="White" Foreground="#101010" FontWeight="SemiBold"/>
-    </StackPanel>
+     </StackPanel>
+    </Grid>
    </StackPanel>
   </Border>
  </Grid>

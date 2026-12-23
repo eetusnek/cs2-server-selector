@@ -14,6 +14,9 @@ namespace Selector
         {
             if (Find<Grid>("Modal").Visibility!=Visibility.Visible) lastFocus=Keyboard.FocusedElement;
             accepted=run;
+            Find<StackPanel>("UpdatePanel").Visibility=Visibility.Collapsed;
+            Find<ScrollViewer>("DialogScroll").Visibility=Visibility.Visible;
+            Btn("Versions").Visibility=Visibility.Collapsed;
             Text("DialogTitle").Text=title;
             Text("DialogBody").Text=body;
             Btn("Cancel").Content="Cancel";
@@ -29,6 +32,7 @@ namespace Selector
         void CloseDialog()
         {
             accepted=null;
+            Find<StackPanel>("UpdatePanel").Visibility=Visibility.Collapsed;
             Find<Grid>("Modal").Visibility=Visibility.Collapsed;
             foreach (UIElement child in Root.Children) child.IsEnabled=true;
             UpdateStatus();
@@ -45,7 +49,7 @@ namespace Selector
                 "\n\nSteam may reroute connections. A relay does not determine the final game server, player location or language. Blocking routes may increase latency or prevent matchmaking."+
                 "\n\nSkip Baltic blocks Helsinki, both Stockholm sites and Warsaw. Western Europe keeps Amsterdam, Frankfurt, London, Madrid and Paris. Europe only keeps all European sites."+
                 "\n\nUpdate list refreshes Valve’s relay addresses for this session. It never writes rules. Hover over a site for IP addresses and UDP ports."+
-                "\n\nAt startup the app checks GitHub for a newer public release. Click the version notice to view it. Nothing is installed automatically."+
+                "\n\nApp updates checks GitHub in the background when the window opens. Use Check now to retry, or choose an update or a previous version. The EXE changes only after confirmation. Reopen it to run the selected version."+
                 "\n\nValve SDR  /  730  /  rev. "+Data.Revision+"  /  "+Data.All.Sum(p=>p.Relays.Count)+" IP"+
                 "\nSites without published relay addresses ("+n+")\n"+String.Join("\n",Data.Unavailable)+
                 "\n\nCtrl+F  Search     Esc  Reset view     F5  Update"+

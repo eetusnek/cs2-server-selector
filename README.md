@@ -2,11 +2,12 @@
 
 Choose which Steam relay sites Counter-Strike 2 can use on Windows. Run a single EXE, pick a preset or build your own list, then turn the filter on with one switch.
 
-**[Download V1.1](https://github.com/eetusnek/cs2-server-selector/releases/tag/V1.1)** · [Screenshots](#screenshots) · [Start here](#start-here) · [App updates](#app-updates) · [Build and test](#build-and-test)
+**[Download V1.2](https://github.com/eetusnek/cs2-server-selector/releases/tag/V1.2)** · [Screenshots](#screenshots) · [Start here](#start-here) · [App updates](#app-updates) · [Build and test](#build-and-test) · [Contributors](#contributors)
 
 - **Pick a route filter.** Search 46 relay sites across seven regions, or start with Skip Baltic, Western Europe or Europe only.
 - **Review changes.** See which cities and IP addresses the filter affects before confirming. You can edit an active filter without turning it off first.
 - **Undo the blocks.** Switch the filter off to remove the rules the app added to Windows Firewall for CS2.
+- **Manage versions.** Use **App updates** in the top right to check for a new release or restore the previous one.
 
 Steam can still route traffic through another relay to the same game server. Filtering cannot guarantee a particular match region, language or player nationality.
 
@@ -79,18 +80,26 @@ The [Valve CS2 configuration](https://api.steampowered.com/ISteamApps/GetSDRConf
 
 ## App updates
 
-After the window opens, the selector checks [GitHub's latest release](https://github.com/eetusnek/cs2-server-selector/releases/latest) once in the background. A newer stable version adds a button to the title bar. Click it to open the release in your browser and choose whether to download the EXE. The selector never installs an update or changes firewall rules during this check. **Update list** and F5 refresh the Valve relay list separately.
+**Coming from V1.1?** Click the new version notice in V1.1, or open [the V1.2 release](https://github.com/eetusnek/cs2-server-selector/releases/tag/V1.2). Download `CS2ServerSelector.exe`, close the old app and open the new EXE. In-app installation starts with V1.2.
 
-The check uses a public GitHub API request without a token. Private releases, drafts and pre-releases stay hidden. If the repository is private or the network is unavailable, the selector starts normally without a notice.
+The app checks [GitHub releases](https://github.com/eetusnek/cs2-server-selector/releases) once in the background after the window opens. It checks up to 50 entries for stable Windows builds. You can keep using the selector offline.
 
-![Example of a future V1.2 update notification in the title bar](docs/update.png)
+1. Click **App updates** in the top right. A white **(!)** button shows the version number when an update is available. Use **Check now** to check again. **Update list** and F5 refresh Valve relay addresses separately.
+2. Choose **Update to…** or **Restore…** and review the confirmation. Restore downloads the closest earlier stable version on GitHub. It needs a connection, and older releases may lack fixes or features.
+3. After confirmation the app downloads the EXE from GitHub over HTTPS, verifies its size, SHA-256 digest, product and version, and keeps the original beside it as a `.bak` file. Close the app and reopen the same EXE to use the selected version. Existing firewall rules stay in place.
+
+| [Update available](docs/versions.png) | [Restore V1.1](docs/restore.png) |
+| --- | --- |
+| ![Example showing a hypothetical V1.3](docs/versions.png) | ![Current V1.2 with the option to restore V1.1](docs/restore.png) |
+
+V1.3 is an example. Use a writable local NTFS folder for in-place updates. If the folder does not support replacement, use the GitHub release page. The checksum verifies the download against GitHub's published digest. This build has no publisher signature. Only run releases you trust.
 
 ## What changes on your PC
 
 - The app uses the [Windows Firewall rule API](https://learn.microsoft.com/en-us/windows/win32/api/netfw/nn-netfw-inetfwrule) to add outbound UDP block rules for the chosen `cs2.exe` path. Rules apply across network profiles. Each rule covers addresses with the same Valve-supplied UDP range at one site.
 - The selector manages its own versioned rules in the **CS2 Server Selector** group. It stages and verifies changes and attempts to restore the previous set on failure. If Windows reports a policy restriction, the selector does not change that policy.
 - The selector reads the active selection from Windows Firewall at startup. Draft selections, manual paths without active rules and downloaded catalogs last for the current session.
-- The GitHub request identifies the app and version. The optional relay refresh sends Valve the game ID 730. Neither request includes game paths, firewall rules or selections. The selector uses no installer, background service or Steam sign-in and does not change game files or inject code into CS2.
+- The GitHub check identifies the app and version and requires no account. A confirmed version change requests the EXE for that release. The optional relay refresh sends Valve the game ID 730. These requests omit game paths, firewall rules and selections. The selector uses no installer, background service or Steam sign-in and does not change game files or inject code into CS2.
 
 ### Recovery
 
@@ -106,12 +115,18 @@ Use PowerShell on x64 Windows with .NET Framework 4.8. The build calls the Frame
 
 The two distributable files are `build\CS2ServerSelector.exe` and `build\CS2ServerSelector.exe.sha256`. Only the EXE is needed to run the app. A new compilation may produce a different hash. Compare the hash of the downloaded file with the checksum for that exact build.
 
-- `-Test` runs offline catalog validation, Steam discovery fixtures, simulated GitHub responses, WPF selection and confirmation checks, and firewall tests with detached rule objects and an in-memory policy.
+- `-Test` runs offline catalog validation, Steam discovery fixtures, simulated GitHub responses, EXE verification and replacement on temporary copies, WPF selection and confirmation checks, and firewall tests with detached rule objects and an in-memory policy.
 - `-Inspect` adds a read-only check of the local game and firewall status.
 - `-Screenshots` regenerates the UI examples with simulated state and a sample install path.
 - `tools\Update-Catalog.ps1` refreshes the bundled JSON for maintainers. Review the diff, regional mappings, documentation and tests after a data change.
 
 The optional GitHub workflow runs manually and retains an artifact for review. It does not create a release. See the [release checklist](docs/RELEASE.md) for packaging and live tests.
+
+## Contributors
+
+- [eetusnek](https://github.com/eetusnek) · Project owner
+- [Jubezz14](https://github.com/jubezz14) · Contributor
+- [OpenAI Codex](https://openai.com/codex/) · AI coding assistant
 
 ## Credits
 

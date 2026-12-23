@@ -25,7 +25,7 @@ namespace Selector
         {
             window=owner;
             Find<TextBlock>("AppVersion").Text=Releases.Current;
-            Btn("NewRelease").Click+=delegate { OpenReleasePage(); };
+            BindUpdates();
             State=state;
             Game=path;
             HasGame=!String.IsNullOrEmpty(Game);

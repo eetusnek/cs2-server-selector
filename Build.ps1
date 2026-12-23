@@ -23,7 +23,7 @@ $baseArgs = @(
     '/nologo', '/codepage:65001', '/optimize+', '/warnaserror+', '/platform:x64',
     "/r:$framework\WPF\PresentationFramework.dll", "/r:$framework\WPF\PresentationCore.dll",
     "/r:$framework\WPF\WindowsBase.dll", '/r:System.Xaml.dll', '/r:System.Web.Extensions.dll',
-    '/r:Microsoft.CSharp.dll', '/r:System.Runtime.Serialization.dll'
+    '/r:Microsoft.CSharp.dll'
 )
 $assets = @(
     "/resource:$PSScriptRoot\assets\mascot.png,mascot.png",

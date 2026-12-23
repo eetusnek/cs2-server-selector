@@ -64,8 +64,14 @@ namespace Selector
             Render(Sample(data,true),Path.Combine(dir,"active.png"),1440,860);
             Render(Sample(data,true),Path.Combine(dir,"compact.png"),820,600);
             var update=Sample(data,false);
-            update.ShowUpdate("V1.2");
+            update.SetVersions(ExampleVersions(true),"18:42");
             Render(update,Path.Combine(dir,"update.png"),820,600);
+            Click(update,"NewRelease");
+            Render(update,Path.Combine(dir,"versions.png"));
+            var restore=Sample(data,false);
+            restore.SetVersions(ExampleVersions(false),"18:42");
+            Click(restore,"NewRelease");
+            Render(restore,Path.Combine(dir,"restore.png"));
             var custom=Sample(data,true);
             MixedSelection(custom);
             Render(custom,Path.Combine(dir,"custom.png"));
@@ -123,15 +129,31 @@ namespace Selector
             Check(d.Find<TextBlock>("Status").Text==(on ? "Filter on" : "Filter off"),"English filter status");
         }
 
+        static List<ReleaseItem> ExampleVersions(bool newer)
+        {
+            var hash=new string('a',64);
+            var list=new List<ReleaseItem>{ new ReleaseItem("V1.1",hash,342528), new ReleaseItem(Releases.Current,hash,352000) };
+            if (newer) list.Add(new ReleaseItem("V1.3",hash,353000));
+            return list;
+        }
+
+        static void Click(Dashboard d,string name)
+        {
+            var button=d.Find<Button>(name);
+            Check(button.IsEnabled && button.Visibility==Visibility.Visible,"Cannot click "+name);
+            button.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+        }
+
         static void UiTests(Catalog data)
         {
             var preview=Sample(data,true);
             var alert=preview.Find<Button>("NewRelease");
             Check(preview.Find<TextBlock>("AppVersion").Text==Releases.Current &&
-                  alert.Visibility==Visibility.Collapsed,"Version and default update state");
+                  alert.Visibility==Visibility.Visible &&
+                  preview.Find<Border>("UpdateBadge").Visibility==Visibility.Collapsed,"Version and default update state");
             preview.Review(true);
             string dialog=preview.Find<TextBlock>("DialogBody").Text;
-            preview.ShowUpdate("V1.2");
+            preview.SetVersions(ExampleVersions(true),"18:42");
             Layout(preview,800,590);
             Check(preview.Find<Grid>("Modal").Visibility==Visibility.Visible &&
                   dialog==preview.Find<TextBlock>("DialogBody").Text && !alert.IsEnabled,
@@ -142,6 +164,29 @@ namespace Selector
             Check(alert.Visibility==Visibility.Visible && alert.IsEnabled &&
                   version.TranslatePoint(new Point(version.ActualWidth,0),preview.Root).X <
                   alert.TranslatePoint(new Point(),preview.Root).X,"Release notice at minimum width");
+            Check(preview.Find<Border>("UpdateBadge").Visibility==Visibility.Visible,"Update marker");
+            Click(preview,"NewRelease");
+            Layout(preview,800,590);
+            Check(preview.Find<StackPanel>("UpdatePanel").Visibility==Visibility.Visible,"Version panel");
+            Check(preview.Find<Button>("CheckAgain").IsEnabled && preview.Find<Button>("InstallRelease").Content.ToString()=="Update to V1.3","Manual and new release controls");
+            Check(preview.Find<Grid>("EarlierRow").Visibility==Visibility.Visible &&
+                  preview.Find<Button>("RestoreRelease").Content.ToString()=="Restore V1.1","Rollback available");
+            Click(preview,"InstallRelease");
+            Check(preview.Find<TextBlock>("DialogTitle").Text=="Update to V1.3?","Ask first");
+            Click(preview,"Cancel");
+            preview.SetVersions(ExampleVersions(false),"18:43");
+            Click(preview,"NewRelease");
+            Check(preview.Find<Button>("InstallRelease").Visibility==Visibility.Collapsed &&
+                  preview.Find<Border>("UpdateBadge").Visibility==Visibility.Collapsed,"Already up to date");
+            Click(preview,"RestoreRelease");
+            Check(preview.Find<TextBlock>("DialogTitle").Text=="Restore V1.1?","Confirm rollback");
+            Click(preview,"Cancel");
+            preview.SetVersions(null,"18:44");
+            Click(preview,"NewRelease");
+            Check(preview.Find<Grid>("EarlierRow").Visibility==Visibility.Collapsed &&
+                  preview.Find<Button>("CheckAgain").IsEnabled && preview.Find<TextBlock>("ReleaseHeadline").Text.Contains("Could not"),"Offline retry");
+            Click(preview,"Confirm");
+            Check(preview.State.Exists && !preview.Dirty && !preview.Busy,"Checks must not edit rules");
             var d=Sample(data,false);
             Check(d.Addresses==29 && d.Pick.Count==4 && !d.State.Exists && Visible(d)==data.All.Count,"Default");
             Check(d.Root.FindName("Language")==null,"English-only interface");
@@ -269,7 +314,9 @@ namespace Selector
                 SteamTests.Run();
                 Console.WriteLine("Steam: PASS");
                 ReleaseTests.Run();
-                Console.WriteLine("GitHub update notice (offline): PASS");
+                Console.WriteLine("GitHub release feed (offline): PASS");
+                PortableUpdateTests.Run();
+                Console.WriteLine("EXE verification, replacement and backup (temporary copies): PASS");
                 FirewallTests.Run(data.All);
                 Console.WriteLine("Firewall (in-memory policy): PASS");
                 UiTests(data);

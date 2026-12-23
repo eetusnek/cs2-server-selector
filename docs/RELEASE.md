@@ -1,4 +1,10 @@
-# CS2 Server Selector V1.1 release checklist
+# CS2 Server Selector V1.2 release checklist
+
+## Changes in V1.2
+
+- **App updates** checks GitHub in the background on startup. A white exclamation badge flags a newer stable build. **Check now** repeats the check.
+- Users can update or restore the closest previous stable release after confirmation. A successful replacement leaves a backup and takes effect when the user reopens the app.
+- V1.1 users download V1.2 once from GitHub. The V1.1 notification opens that release in a browser.
 
 ## Changes in V1.1
 
@@ -14,9 +20,10 @@
 
 ## Preparing the next version
 
-1. Use a two-part tag such as `V1.2`. Set `Releases.Current` in `src/Releases.cs` to that value and update the README download link, checklist and preview examples. Increment the four-part Windows versions in `src/Program.cs` and `src/app.manifest` together.
+1. Use a two-part tag such as `V1.3`. Set `Releases.Current` in `src/ReleaseFeed.cs` to that value and update the README download link, checklist, test fixtures and preview examples. Increment the four-part Windows versions in `src/Program.cs` and `src/app.manifest` together.
 2. Build and verify the EXE from the release commit. Attach the EXE and matching checksum to a GitHub Release with the same tag. Mark it as the latest stable release when ready.
-3. The startup check uses the [latest release endpoint](https://docs.github.com/en/rest/releases/releases#get-the-latest-release) without credentials. A private repository remains invisible to it. Once the repository is public, start the previous version and check the notification against the new release. No rebuild or GitHub token is needed to enable discovery. A commit, tag alone, draft or pre-release will not trigger a notice.
+3. Check that the [public release feed](https://docs.github.com/en/rest/releases/releases#list-releases) includes one uploaded `CS2ServerSelector.exe` with a SHA-256 digest and matching file size. The app considers the highest eligible version among the first 50 entries. A commit, tag alone, draft or pre-release will not trigger a notice. Leave previous releases available for rollback.
+4. On a disposable copy, test **Check now**, cancel an update, confirm an update, restart manually, and restore the previous version. Verify the backup and both files' hashes. Confirm the app does not open a downloaded EXE or change firewall settings during the update.
 
 ## Before sharing a build
 
@@ -24,7 +31,7 @@
 - [ ] Decide what license to offer for the code. No code license has been assigned by the build process.
 - [ ] Check the Valve catalog revision, profile membership and address counts. Review any changes to `data/relays.json` before updating the snapshot.
 - [ ] Run `.\Build.ps1 -Test -Screenshots` in a clean checkout on Windows x64. Use `.\Build.ps1 -Inspect` for a separate read-only check of local game detection and firewall status.
-- [ ] Check that the title bar and product version say V1.1 and the Windows file version is 1.1.2.0. Open the [initial view](selector.png), [active filter](active.png), [custom selection](custom.png), [update example](update.png) and [review dialog](review.png). Verify English labels, legibility, the small mascot and a sample game path without personal information.
+- [ ] Check that the title bar and product version say V1.2 and the Windows file version is 1.2.0.0. Open the [initial view](selector.png), [active filter](active.png), [custom selection](custom.png), [update example](versions.png), [restore option](restore.png) and [review dialog](review.png). Verify English labels, legibility, the small mascot and a sample game path without personal information.
 - [ ] Complete the live checks below on a disposable Windows test system. The offline test suite uses an in-memory policy.
 - [ ] Review the unsigned executable warning. If signing the final executable, generate its SHA-256 checksum **after** signing.
 - [ ] Keep only the EXE, its checksum and the matching source archive as release assets. Exclude local paths, private files, build output and Git metadata from the source archive. Do not distribute `Tests.exe` or `IconTool.exe`.
